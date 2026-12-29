@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Node.js >=24](https://img.shields.io/badge/Node.js-%3E%3D24.0.0-38bdf8.svg)](https://nodejs.org/)
 [![Dependencies: 0](https://img.shields.io/badge/Dependencies-0-10b981.svg)](./package.json)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-rowfence-5d58bba0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-rowfence-5d58bba0)
+
 
 **Live 100% Offline Workbench (Strict CSP `connect-src 'none'`):** https://ngrey9.github.io/rowfence/
 
