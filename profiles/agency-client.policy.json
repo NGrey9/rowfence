@@ -1,0 +1,7 @@
+{
+  "name": "agency-client",
+  "description": "Production agency delivery standard: blocks CRITICAL and HIGH findings including missing TO roles, missing WITH CHECK on UPDATE/ALL, sensitive anon GRANTs, locking indexes, NOT NULL without DEFAULT, and unguarded destructive DDL.",
+  "failOn": ["CRITICAL", "HIGH"],
+  "disabledRules": [],
+  "complianceFrameworks": ["OWASP-API-2023", "CWE-Top-25"]
+}

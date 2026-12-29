@@ -1,0 +1,8 @@
+{
+  "name": "ci-strict-gate",
+  "description": "Zero-tolerance pull request CI merge gate: fails with exit code 2 on any CRITICAL, HIGH, or MEDIUM security or zero-downtime migration violation.",
+  "failOn": ["CRITICAL", "HIGH", "MEDIUM"],
+  "maxFindings": 0,
+  "disabledRules": [],
+  "complianceFrameworks": ["SOC2-CC6.1", "OWASP-API-2023", "Zero-Downtime-DDL"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "solo-indie",
+  "description": "Fast guardrails for solo indie hackers & Supabase prototypes: blocks CRITICAL tenant leaks (missing RLS, USING(true), user_metadata trust, SECURITY DEFINER search_path) while reporting HIGH/MEDIUM as advisory.",
+  "failOn": ["CRITICAL"],
+  "disabledRules": [],
+  "complianceFrameworks": ["OWASP-API-2023"]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/rowfence",
+  "title": "RowFence",
+  "description": "Local PostgreSQL & Supabase RLS auditor, multi-tenant matrix simulator & pgTAP test generator.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ngrey9.github.io/rowfence/",
+  "repository": {
+    "url": "https://github.com/NGrey9/rowfence",
+    "source": "github",
+    "id": "1516737436"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/rowfence:v1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@veristack/rowfence",
+  "version": "1.0.0",
+  "description": "RowFence — Local-first, zero-dependency PostgreSQL & Supabase RLS Policy Auditor, Multi-Tenant Access Matrix Simulator, Zero-Downtime Migration Gate, pgTAP Generator & Official MCP stdio Server.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Nguyen Thanh Nhan / VeriStack Studio (NGrey9)",
+    "email": "nguyennhanqng123@gmail.com",
+    "url": "https://ngrey9.github.io/veristack-studio/"
+  },
+  "homepage": "https://ngrey9.github.io/rowfence/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/rowfence.git"
+  },
+  "keywords": [
+    "postgresql",
+    "supabase",
+    "row-level-security",
+    "rls",
+    "multi-tenant",
+    "pgtap",
+    "sql-migration",
+    "zero-downtime",
+    "sarif",
+    "soc2",
+    "mcp",
+    "appsec",
+    "local-first",
+    "veristack"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "rowfence": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts",
+    "mcp": "node src/mcp-server.ts",
+    "test:unit": "node --no-warnings=ExperimentalWarning --test tests/rowfence-core.test.ts tests/matrix-generator-mcp.test.ts tests/docs-and-hygiene.test.mjs",
+    "test:browser": "python tests/playwright-subpath-audit.py",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/rowfence-core.test.ts tests/matrix-generator-mcp.test.ts tests/docs-and-hygiene.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
