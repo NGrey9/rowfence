@@ -2,7 +2,9 @@
 import http.server
 import pathlib
 import socketserver
+import struct
 import threading
+import urllib.request
 from playwright.sync_api import sync_playwright
 
 DOCS_DIR = pathlib.Path(__file__).resolve().parent.parent / "docs"
@@ -54,7 +56,50 @@ def main():
 
                 page.goto(base_url, wait_until="networkidle")
                 overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
-                assert overflow <= 1, f"{label}: initial horizontal overflow {overflow}px"
+                assert overflow <= 0, f"{label}: initial horizontal overflow {overflow}px"
+
+                # Verify OG/Twitter meta tags & 4-pillar cross-sell footer strip
+                og_meta = page.evaluate(
+                    """() => ({
+                      ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '',
+                      twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || '',
+                      twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') || '',
+                      suiteLinks: Array.from(document.querySelectorAll('.suite-strip a[href]')).map((a) => ({
+                        href: a.getAttribute('href'),
+                        target: a.getAttribute('target') || '',
+                        rel: a.getAttribute('rel') || '',
+                      })),
+                    })"""
+                )
+                assert og_meta["ogImage"] == "https://ngrey9.github.io/rowfence/og-card.png", f"{label}: og:image mismatch {og_meta}"
+                assert og_meta["twitterCard"] == "summary_large_image", f"{label}: twitter:card mismatch {og_meta}"
+                assert og_meta["twitterImage"] == "https://ngrey9.github.io/rowfence/og-card.png", f"{label}: twitter:image mismatch {og_meta}"
+                suite_hrefs = {item["href"] for item in og_meta["suiteLinks"]}
+                for req_href in (
+                    "https://ngrey9.github.io/burnclamp/",
+                    "https://ngrey9.github.io/pinfence/",
+                    "https://ngrey9.github.io/hookguard/",
+                    "https://ngrey9.github.io/veristack-studio/",
+                    "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
+                ):
+                    assert req_href in suite_hrefs, f"{label}: 4-pillar footer missing {req_href}"
+                for item in og_meta["suiteLinks"]:
+                    assert item["target"] == "_blank" and "noopener" in item["rel"] and "noreferrer" in item["rel"], f"{label}: unsafe suite link {item}"
+
+                # Verify og-card.png (HTTP 200, 1200x630) + llms.txt + robots.txt + sitemap.xml
+                with urllib.request.urlopen(f"{base_url}og-card.png") as r:
+                    assert r.status == 200, f"{label}: og-card.png HTTP {r.status}"
+                    png_bytes = r.read()
+                    assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n", f"{label}: invalid PNG signature"
+                    assert struct.unpack(">II", png_bytes[16:24]) == (1200, 630), f"{label}: og-card.png != 1200x630"
+                for seo_file, needle in [
+                    ("llms.txt", "io.github.NGrey9/rowfence"),
+                    ("robots.txt", "Sitemap: https://ngrey9.github.io/rowfence/sitemap.xml"),
+                    ("sitemap.xml", "<loc>https://ngrey9.github.io/rowfence/llms.txt</loc>"),
+                ]:
+                    with urllib.request.urlopen(f"{base_url}{seo_file}") as r:
+                        assert r.status == 200, f"{label}: {seo_file} HTTP {r.status}"
+                        assert needle in r.read().decode("utf-8"), f"{label}: {seo_file} missing {needle}"
 
                 # Tab 1: SQL & Migration Auditor
                 assert page.locator("#audit-verdict-kpi").inner_text().strip() == "BLOCK"

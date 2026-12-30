@@ -132,4 +132,67 @@ describe("RowFence Public Core Hygiene, Strict CSP, Secret-Scan Safety, MCP Regi
     );
     assert.ok(mcpWf.includes("cosign verify-blob"));
   });
+
+  it("validates 1200x630 docs/og-card.png, OG/Twitter meta tags, llms.txt, robots.txt, sitemap.xml, and 4-Pillar footer strip", () => {
+    const docsDir = join(ROOT, "docs");
+    const pngBuf = readFileSync(join(docsDir, "og-card.png"));
+    assert.equal(pngBuf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "docs/og-card.png missing PNG signature");
+    assert.equal(pngBuf.readUInt32BE(16), 1200, "docs/og-card.png width must be 1200");
+    assert.equal(pngBuf.readUInt32BE(20), 630, "docs/og-card.png height must be 630");
+
+    const indexHtml = readFileSync(join(docsDir, "index.html"), "utf8");
+    for (const meta of [
+      '<meta property="og:title"',
+      '<meta property="og:description"',
+      '<meta property="og:image" content="https://ngrey9.github.io/rowfence/og-card.png">',
+      '<meta property="og:url" content="https://ngrey9.github.io/rowfence/">',
+      '<meta property="og:type" content="website">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta name="twitter:image" content="https://ngrey9.github.io/rowfence/og-card.png">',
+      "VeriStack 4-Pillar Local Guardrail Suite",
+      "https://ngrey9.github.io/burnclamp/",
+      "https://ngrey9.github.io/pinfence/",
+      "https://ngrey9.github.io/hookguard/",
+      "https://ngrey9.github.io/veristack-studio/",
+    ]) {
+      assert.ok(indexHtml.includes(meta), `docs/index.html missing ${meta}`);
+    }
+
+    const readmeMd = readFileSync(join(ROOT, "README.md"), "utf8");
+    for (const tok of [
+      "VeriStack 4-Pillar Local Guardrail Suite",
+      "https://ngrey9.github.io/burnclamp/",
+      "https://ngrey9.github.io/pinfence/",
+      "https://ngrey9.github.io/hookguard/",
+      "https://ngrey9.github.io/veristack-studio/",
+    ]) {
+      assert.ok(readmeMd.includes(tok), `README.md missing ${tok}`);
+    }
+
+    const robots = readFileSync(join(docsDir, "robots.txt"), "utf8");
+    assert.match(robots, /Allow:\s*\//);
+    assert.ok(robots.includes("Sitemap: https://ngrey9.github.io/rowfence/sitemap.xml"));
+
+    const sitemap = readFileSync(join(docsDir, "sitemap.xml"), "utf8");
+    for (const loc of [
+      "https://ngrey9.github.io/rowfence/",
+      "https://ngrey9.github.io/rowfence/llms.txt",
+      "https://ngrey9.github.io/rowfence/privacy.html",
+      "https://ngrey9.github.io/rowfence/terms.html",
+      "https://ngrey9.github.io/rowfence/refund.html",
+    ]) {
+      assert.ok(sitemap.includes(`<loc>${loc}</loc>`), `sitemap.xml missing ${loc}`);
+    }
+
+    const llms = readFileSync(join(docsDir, "llms.txt"), "utf8");
+    for (const tok of [
+      "io.github.NGrey9/rowfence",
+      "ghcr.io/ngrey9/rowfence:v1.0.0",
+      "https://github.com/NGrey9/rowfence",
+      "https://ngrey9.github.io/rowfence/",
+      "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
+    ]) {
+      assert.ok(llms.includes(tok), `llms.txt missing ${tok}`);
+    }
+  });
 });

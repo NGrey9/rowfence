@@ -582,6 +582,123 @@ textarea {
   margin-top: 8px;
 }
 
+.suite-strip {
+  margin-bottom: 18px;
+  padding: 15px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.suite-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.suite-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+
+.suite-sub {
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+.suite-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.suite-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.suite-pill-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.suite-pill-bundle {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: var(--warn-bg);
+  color: #fde68a;
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.suite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+a.suite-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.suite-card.is-current {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.suite-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.suite-card-name {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.suite-card-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.suite-card-desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
 .legal-doc {
   max-width: 820px;
   margin: 28px auto;
@@ -606,7 +723,8 @@ textarea {
   .grid-2 {
     grid-template-columns: minmax(0, 1fr);
   }
-  .grid-4 {
+  .grid-4,
+  .suite-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .kpi-grid {
@@ -616,8 +734,14 @@ textarea {
 
 @media (max-width: 560px) {
   .grid-4,
-  .kpi-grid {
+  .kpi-grid,
+  .suite-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .suite-sub {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
   }
   .tab-btn {
     flex: 1 1 auto;

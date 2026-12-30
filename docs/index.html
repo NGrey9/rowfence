@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>RowFence v1.0.0 — Offline PostgreSQL &amp; Supabase RLS Policy Auditor</title>
+  <meta name="description" content="Audit PostgreSQL &amp; Supabase migrations for 12 critical RLS &amp; locking DDL defects in linear O(n) time, simulate a 4x4 multi-tenant access matrix, and generate hardened SQL + runnable pgTAP tests 100% offline.">
+  <meta property="og:title" content="RowFence v1.0.0 — Local PostgreSQL &amp; Supabase RLS Auditor &amp; pgTAP Generator">
+  <meta property="og:description" content="0 deps · 12 RLS &amp; zero-downtime rules · 4x4 multi-tenant access matrix simulator · auto-fix SQL &amp; runnable pgTAP generator. MIT Open Core + Strict-CSP offline workbench.">
+  <meta property="og:image" content="https://ngrey9.github.io/rowfence/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RowFence — 12 RLS Rules, 4x4 Tenant Matrix, pgTAP Generator, MIT">
+  <meta property="og:url" content="https://ngrey9.github.io/rowfence/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RowFence — Local PostgreSQL &amp; Supabase RLS Auditor &amp; pgTAP Generator">
+  <meta name="twitter:description" content="12 RLS &amp; migration rules · 4x4 tenant isolation matrix · Auto-Fix SQL + pgTAP · O(n) SQL lexer · MIT.">
+  <meta name="twitter:image" content="https://ngrey9.github.io/rowfence/og-card.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -247,6 +260,48 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="suite-strip" aria-label="VeriStack 4-Pillar Local Guardrail Suite">
+        <div class="suite-head">
+          <div>
+            <span class="suite-title">VeriStack 4-Pillar Local Guardrail Suite</span>
+            <span class="suite-sub">0 Deps &middot; Node 24 &middot; Official MCP Registry &middot; Strict CSP Offline</span>
+          </div>
+          <div class="suite-head-actions">
+            <a class="suite-pill-link" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio Catalog ↗</a>
+            <a class="suite-pill-link suite-pill-bundle" href="https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC" target="_blank" rel="noopener noreferrer">$49 All-in-One Bundle ↗</a>
+          </div>
+        </div>
+        <div class="suite-grid">
+          <a class="suite-card" href="https://ngrey9.github.io/burnclamp/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">BurnClamp ↗</span>
+              <span class="suite-card-tag">AI FinOps</span>
+            </div>
+            <span class="suite-card-desc">AI Agent &amp; MCP FinOps &middot; BigInt micro-USD &middot; Bloat X-Ray</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/pinfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">PinFence ↗</span>
+              <span class="suite-card-tag">MCP AppSec</span>
+            </div>
+            <span class="suite-card-desc">O(n) Tag-Block Unicode Decoder &amp; SHA-256 mcp.lock.json</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/hookguard/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">HookGuard ↗</span>
+              <span class="suite-card-tag">Webhooks</span>
+            </div>
+            <span class="suite-card-desc">7 HMAC-SHA256 Schemes &middot; 20-&gt;100 Loopback Chaos Score</span>
+          </a>
+          <div class="suite-card is-current" aria-current="page">
+            <div class="suite-card-top">
+              <span class="suite-card-name">RowFence</span>
+              <span class="suite-card-tag">Active</span>
+            </div>
+            <span class="suite-card-desc">12 RLS Rules &middot; 4&times;4 Tenant Matrix &middot; Auto-Fix &amp; pgTAP</span>
+          </div>
+        </div>
+      </nav>
       <div>RowFence v1.0.0 &middot; MIT Open Core &middot; Built by VeriStack Studio (NGrey9) &middot; Zero telemetry, 100% local execution.</div>
       <div class="footer-links">
         <a href="./privacy.html">Privacy Policy</a>
@@ -254,6 +309,7 @@
         <a href="./refund.html">Refund Policy</a>
         <a href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar Customer Portal</a>
         <a href="https://github.com/NGrey9/rowfence" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
       </div>
     </div>
   </footer>
